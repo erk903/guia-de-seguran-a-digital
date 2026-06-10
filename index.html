@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Guia de Segurança Digital</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background:#0b1120;
+            color:#e5e7eb;
+            line-height:2.2;
+            overflow-x:hidden;
+        }
+
+        body::before{
+            content:'';
+            position:fixed;
+            width:700px;
+            height:700px;
+            background:rgba(0,255,170,0.08);
+            border-radius:50%;
+            top:-200px;
+            right:-150px;
+            filter:blur(120px);
+            z-index:-1;
+        }
+
+        body::after{
+            content:'';
+            position:fixed;
+            width:600px;
+            height:600px;
+            background:rgba(0,140,255,0.08);
+            border-radius:50%;
+            bottom:-200px;
+            left:-150px;
+            filter:blur(120px);
+            z-index:-1;
+        }
+
+        header{
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:60px 20px;
+            position:relative;
+        }
+
+        .badge{
+            background:rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.08);
+            padding:14px 28px;
+            border-radius:999px;
+            color:#7dd3fc;
+            margin-bottom:35px;
+            font-size:1rem;
+            backdrop-filter:blur(12px);
+        }
+
+        header h1{
+            font-size:5.2rem;
+            max-width:1100px;
+            line-height:1.1;
+            font-weight:900;
+            background:linear-gradient(90deg,#ffffff,#7dd3fc,#34d399);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:40px;
+        }
+
+        header p{
+            max-width:1200px;
+            font-size:1.45rem;
+            color:#cbd5e1;
+        }
+
+        .container{
+            width:92%;
+            max-width:1500px;
+            margin:auto;
+            padding-bottom:100px;
+        }
+
+        section{
+            margin-top:90px;
+        }
+
+        .section-title{
+            font-size:3rem;
+            margin-bottom:45px;
+            font-weight:800;
+            color:white;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.08);
+            padding:45px;
+            border-radius:30px;
+            backdrop-filter:blur(20px);
+            box-shadow:0 10px 40px rgba(0,0,0,0.35);
+        }
+
+        details{
+            background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.08);
+            padding:40px;
+            border-radius:28px;
+            margin-top:35px;
+            backdrop-filter:blur(18px);
+            transition:0.4s;
+        }
+
+        details:hover{
+            transform:translateY(-6px);
+            border-color:rgba(52,211,153,0.35);
+        }
+
+        summary{
+            cursor:pointer;
+            font-size:2rem;
+            font-weight:700;
+            color:#ffffff;
+            list-style:none;
+        }
+
+        summary::-webkit-details-marker{
+            display:none;
+        }
+
+        p{
+            margin-top:28px;
+            font-size:1.22rem;
+            color:#d1d5db;
+            text-align:justify;
+        }
+
+        ul{
+            margin-top:30px;
+            padding-left:35px;
+        }
+
+        li{
+            margin-bottom:16px;
+            font-size:1.15rem;
+            color:#d1d5db;
+        }
+
+        .alert{
+            margin-top:35px;
+            padding:30px;
+            border-radius:22px;
+            background:rgba(255,193,7,0.12);
+            border:1px solid rgba(255,193,7,0.25);
+        }
+
+        .danger{
+            margin-top:35px;
+            padding:30px;
+            border-radius:22px;
+            background:rgba(255,0,80,0.10);
+            border:1px solid rgba(255,0,80,0.25);
+        }
+
+        .tip{
+            margin-top:35px;
+            padding:30px;
+            border-radius:22px;
+            background:rgba(0,255,170,0.10);
+            border:1px solid rgba(0,255,170,0.22);
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+            gap:30px;
+            margin-top:40px;
+        }
+
+        .mini-card{
+            background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:25px;
+            padding:35px;
+        }
+
+        .mini-card h3{
+            font-size:1.8rem;
+            margin-bottom:20px;
+            color:white;
+        }
+
+        footer{
+            margin-top:120px;
+            border-top:1px solid rgba(255,255,255,0.08);
+            text-align:center;
+            padding:60px 20px;
+            color:#94a3b8;
+            font-size:1.1rem;
+        }
+
+        @media(max-width:900px){
+
+            header h1{
+                font-size:3.2rem;
+            }
+
+            .section-title{
+                font-size:2.3rem;
+            }
+
+            summary{
+                font-size:1.5rem;
+            }
+
+            p{
+                font-size:1.08rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="badge">
+        🔒 Plataforma Educacional de Segurança Digital
+    </div>
+
+    <h1>
+        Guia de Segurança Digital
+    </h1>
+
+    <p>
+        A tecnologia transformou completamente a maneira como as pessoas vivem,
+        trabalham, estudam e se comunicam.
+        Atualmente praticamente todas as atividades do cotidiano dependem da internet,
+        incluindo transações bancárias, compras online, redes sociais,
+        armazenamento de arquivos, comunicação instantânea e acesso a informações.
+        Porém, junto com toda essa evolução tecnológica,
+        também cresceram os riscos relacionados aos crimes virtuais.
+        Criminosos digitais desenvolvem golpes cada vez mais sofisticados,
+        utilizando engenharia social, inteligência artificial,
+        clonagem de voz, páginas falsas e manipulação psicológica
+        para roubar dinheiro, senhas e informações pessoais.
+        Este guia foi desenvolvido para ensinar detalhadamente
+        os principais perigos da internet moderna,
+        explicar como os golpes funcionam
+        e mostrar as melhores formas de proteção digital.
+    </p>
+
+</header>
+
+<div class="container">
+
+<section>
+
+    <h2 class="section-title">
+        📌 O que são golpes digitais?
+    </h2>
+
+    <div class="card">
+
+        <p>
+            Golpes digitais são crimes realizados através da internet,
+            aplicativos de mensagens,
+            redes sociais,
+            e-mails falsos,
+            plataformas online
+            e até ligações telefônicas.
+            O principal objetivo dos criminosos é obter vantagens financeiras,
+            roubar dados pessoais,
+            acessar contas bancárias,
+            invadir redes sociais
+            e utilizar informações das vítimas para aplicar fraudes ainda maiores.
+            Atualmente os crimes virtuais cresceram drasticamente
+            devido ao aumento do uso da tecnologia no cotidiano.
+            Milhões de pessoas utilizam internet diariamente
+            sem conhecer os riscos existentes no ambiente digital.
+            Isso faz com que criminosos encontrem oportunidades constantemente.
+            Diferente do que muitos imaginam,
+            grande parte dos golpes modernos não depende apenas de conhecimento técnico avançado.
+            Muitos crimes utilizam principalmente manipulação psicológica,
+            conhecida como engenharia social.
+        </p>
+
+        <p>
+            A engenharia social é uma técnica utilizada para manipular emocionalmente as vítimas.
+            Os criminosos exploram medo,
+            urgência,
+            ansiedade,
+            curiosidade,
+            confiança
+            e pressão emocional para fazer a pessoa agir rapidamente.
+            Frases como “sua conta foi invadida”,
+            “você precisa resolver isso imediatamente”
+            ou “você ganhou um prêmio”
+            são utilizadas justamente para impedir que a vítima pense racionalmente.
+            Quanto maior a urgência criada pelos criminosos,
+            maiores as chances de sucesso do golpe.
+            Atualmente os criminosos utilizam tecnologias extremamente sofisticadas,
+            incluindo inteligência artificial,
+            clonagem de voz,
+            deepfakes,
+            anúncios patrocinados falsos
+            e páginas idênticas a sites oficiais.
+            Por isso,
+            conhecimento e prevenção se tornaram fundamentais para segurança online.
+        </p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        📱 Golpes em Redes Sociais e Aplicativos
+    </h2>
+
+    <details>
+
+        <summary>
+            Golpe do Novo Número
+        </summary>
+
+        <p>
+            O golpe do novo número é um dos crimes virtuais mais comuns da atualidade.
+            Nesse golpe,
+            criminosos criam contas falsas no WhatsApp utilizando fotos e nomes de familiares
+            ou amigos da vítima.
+            Depois disso,
+            entram em contato dizendo que trocaram de número
+            porque perderam o celular,
+            sofreram roubo
+            ou tiveram problemas técnicos.
+            Após iniciar a conversa,
+            os golpistas inventam situações urgentes
+            para convencer a vítima a realizar transferências bancárias rapidamente.
+            Muitas vezes afirmam que precisam pagar contas,
+            resolver emergências médicas
+            ou desbloquear aplicativos bancários.
+            A pressão emocional é utilizada para impedir verificações.
+            Quanto menos tempo a vítima tiver para pensar,
+            maiores são as chances de cair no golpe.
+        </p>
+
+        <p>
+            Os criminosos normalmente pesquisam redes sociais antes do golpe.
+            Eles analisam fotos,
+            familiares,
+            rotina,
+            locais frequentados
+            e informações pessoais da vítima.
+            Isso faz com que a conversa pareça extremamente convincente.
+            Muitas vítimas acreditam realmente estar ajudando alguém próximo.
+            Idosos costumam ser os principais alvos desse tipo de fraude,
+            principalmente devido à menor familiaridade com segurança digital.
+            Para evitar esse golpe,
+            é fundamental confirmar qualquer pedido financeiro através de ligação
+            ou chamada de vídeo.
+            Nunca envie dinheiro apenas por mensagens de texto.
+            Pequenos cuidados podem evitar enormes prejuízos financeiros.
+        </p>
+
+        <div class="danger">
+
+            ⚠️ Nunca realize transferências financeiras sem confirmar a identidade da pessoa.
+            Criminosos utilizam urgência emocional justamente para impedir verificações.
+
+        </div>
+
+    </details>
+
+    <details>
+
+        <summary>
+            Golpe do Perfil Hackeado
+        </summary>
+
+        <p>
+            Nesse golpe,
+            criminosos invadem contas de Instagram,
+            Facebook ou WhatsApp para aplicar fraudes utilizando a confiança do perfil original.
+            Após assumir o controle da conta,
+            começam a publicar anúncios falsos oferecendo produtos extremamente baratos.
+            Os itens mais utilizados incluem celulares,
+            videogames,
+            televisões,
+            motos,
+            notebooks
+            e eletrodomésticos.
+            Como o perfil pertence a alguém conhecido,
+            muitas pessoas acreditam que a venda é verdadeira.
+            Depois do pagamento,
+            o produto nunca é entregue.
+            Em alguns casos,
+            os criminosos também utilizam a conta hackeada
+            para pedir dinheiro emprestado aos contatos da vítima.
+        </p>
+
+        <p>
+            Grande parte das invasões acontece através de links falsos,
+            roubo de senha,
+            aplicativos maliciosos
+            ou compartilhamento de códigos SMS.
+            Muitas pessoas utilizam senhas extremamente fracas
+            ou repetem a mesma senha em vários serviços diferentes.
+            Isso aumenta drasticamente os riscos de invasão.
+            A melhor forma de prevenção é utilizar autenticação em dois fatores,
+            criar senhas fortes
+            e evitar clicar em links suspeitos.
+            Também é importante desconfiar de promoções exageradas
+            e confirmar ofertas através de ligação ou contato pessoal.
+            Segurança nas redes sociais depende tanto da tecnologia utilizada
+            quanto do comportamento consciente dos usuários.
+        </p>
+
+    </details>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        🏦 Golpes Bancários e Financeiros
+    </h2>
+
+    <details>
+
+        <summary>
+            Falsa Central Bancária
+        </summary>
+
+        <p>
+            O golpe da falsa central bancária é extremamente perigoso
+            porque os criminosos fingem ser funcionários do banco.
+            Eles ligam para a vítima afirmando que houve compras suspeitas,
+            tentativa de invasão,
+            clonagem do cartão
+            ou movimentações estranhas na conta.
+            Durante a ligação,
+            tentam convencer a vítima a informar senhas,
+            códigos SMS,
+            tokens bancários
+            e dados pessoais.
+            Muitos criminosos conseguem falsificar números telefônicos
+            para parecer que a ligação realmente vem da instituição financeira.
+            Isso aumenta significativamente a credibilidade da fraude.
+            O medo de perder dinheiro faz com que muitas pessoas ajam rapidamente.
+        </p>
+
+        <p>
+            Alguns golpistas também pedem instalação de aplicativos de acesso remoto,
+            permitindo controle completo do celular da vítima.
+            Bancos verdadeiros nunca solicitam senhas,
+            códigos de verificação
+            ou instalação de aplicativos por telefone.
+            Sempre que receber uma ligação suspeita,
+            desligue imediatamente
+            e utilize os canais oficiais da instituição financeira.
+            Nunca siga orientações passadas durante chamadas inesperadas.
+            Ativar notificações bancárias também ajuda bastante,
+            pois permite identificar movimentações suspeitas rapidamente.
+            Quanto maior o conhecimento sobre golpes financeiros,
+            menores serão os riscos de prejuízos.
+            Informação e cautela continuam sendo as principais formas de proteção.
+        </p>
+
+    </details>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        🤖 Inteligência Artificial e Deepfakes
+    </h2>
+
+    <div class="grid">
+
+        <div class="mini-card">
+
+            <h3>🎤 Clone de Voz</h3>
+
+            <p>
+                Atualmente criminosos conseguem copiar vozes humanas
+                utilizando inteligência artificial.
+                Pequenos áudios encontrados na internet
+                já podem ser suficientes para criar vozes falsas extremamente realistas.
+                Depois disso,
+                os golpistas realizam ligações fingindo ser familiares ou amigos próximos.
+                Muitas vítimas acreditam realmente estar ajudando alguém conhecido.
+                Esse tipo de golpe cresce rapidamente no mundo inteiro.
+                Confirmar pedidos financeiros através de chamadas em vídeo
+                é extremamente importante para evitar fraudes.
+            </p>
+
+        </div>
+
+        <div class="mini-card">
+
+            <h3>🎥 Deepfake</h3>
+
+            <p>
+                Deepfakes são vídeos manipulados por inteligência artificial
+                capazes de imitar rostos,
+                vozes
+                e movimentos faciais com enorme realismo.
+                Essa tecnologia pode ser utilizada para fake news,
+                golpes financeiros,
+                manipulação política
+                e extorsão.
+                Muitas vezes torna-se extremamente difícil identificar a fraude.
+                O avanço dessa tecnologia exige níveis maiores de atenção
+                e educação digital da população.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        💻 Vírus e Programas Maliciosos
+    </h2>
+
+    <div class="card">
+
+        <p>
+            Vírus digitais são programas desenvolvidos para causar danos,
+            roubar informações
+            ou controlar dispositivos sem autorização.
+            Existem diversos tipos de malwares,
+            incluindo trojans,
+            spyware,
+            ransomware
+            e keyloggers.
+            Alguns conseguem capturar senhas digitadas pelo usuário,
+            enquanto outros bloqueiam completamente arquivos do computador.
+            Muitos criminosos exigem pagamentos para liberar dados sequestrados.
+            Grande parte das infecções acontece através de links falsos,
+            downloads suspeitos,
+            anexos maliciosos
+            ou programas piratas.
+            Sistemas desatualizados também aumentam bastante os riscos de invasão.
+        </p>
+
+        <p>
+            Para reduzir riscos,
+            é importante utilizar antivírus confiável e atualizado.
+            Também é fundamental evitar downloads desconhecidos
+            e nunca instalar softwares piratas.
+            Fazer backup de arquivos importantes ajuda bastante,
+            principalmente contra ransomware.
+            Outra recomendação importante é desconfiar de anexos enviados por e-mail,
+            principalmente quando vierem de remetentes desconhecidos.
+            Segurança digital depende principalmente de prevenção constante.
+            Quanto maior a atenção durante o uso da internet,
+            menores serão os riscos de infecção.
+            Pequenos cuidados podem evitar enormes prejuízos financeiros e perda de informações importantes.
+        </p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        🔒 Como se proteger na internet
+    </h2>
+
+    <div class="grid">
+
+        <div class="mini-card">
+
+            <h3>🔑 Senhas Fortes</h3>
+
+            <p>
+                Utilizar senhas fortes e diferentes para cada serviço
+                é extremamente importante.
+                Senhas simples podem ser descobertas rapidamente por criminosos.
+                O ideal é utilizar letras maiúsculas,
+                minúsculas,
+                números
+                e símbolos especiais.
+                Também é importante evitar informações óbvias,
+                como datas de nascimento ou nomes pessoais.
+            </p>
+
+        </div>
+
+        <div class="mini-card">
+
+            <h3>📲 Autenticação em Dois Fatores</h3>
+
+            <p>
+                A autenticação em dois fatores adiciona uma camada extra de segurança.
+                Mesmo que a senha seja descoberta,
+                criminosos ainda precisarão de um segundo código de acesso.
+                Essa medida reduz drasticamente os riscos de invasão
+                em redes sociais,
+                bancos
+                e aplicativos importantes.
+            </p>
+
+        </div>
+
+        <div class="mini-card">
+
+            <h3>🌐 Navegação Segura</h3>
+
+            <p>
+                Evitar clicar em links suspeitos,
+                desconfiar de mensagens urgentes
+                e verificar autenticidade de sites
+                são atitudes fundamentais para segurança online.
+                Pequenas verificações podem impedir enormes prejuízos financeiros.
+                Informação e cautela continuam sendo as principais formas de proteção digital.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <h2 class="section-title">
+        🎣 Phishing e Links Falsos
+    </h2>
+
+    <details>
+
+        <summary>
+            Como Funcionam os Ataques de Phishing
+        </summary>
+
+        <p>
+            O phishing é uma técnica utilizada por criminosos digitais
+            para enganar usuários através de mensagens falsas,
+            páginas clonadas
+            e comunicações fraudulentas.
+            Normalmente os golpistas criam sites extremamente parecidos
+            com páginas oficiais de bancos,
+            redes sociais,
+            lojas virtuais
+            e plataformas conhecidas.
+            Depois disso,
+            enviam links por e-mail,
+            SMS,
+            WhatsApp
+            ou anúncios patrocinados.
+            Quando a vítima acessa o site falso
+            e informa seus dados,
+            todas as informações são enviadas diretamente aos criminosos.
+            Em muitos casos,
+            os usuários percebem o golpe apenas após sofrerem prejuízos financeiros
+            ou perderem acesso às próprias contas.
+        </p>
+
+        <p>
+            Os ataques de phishing cresceram significativamente nos últimos anos
+            devido ao avanço da inteligência artificial
+            e ao aumento da presença digital das pessoas.
+            Muitos criminosos utilizam mensagens extremamente convincentes,
+            incluindo logotipos reais,
+            identidade visual profissional
+            e textos bem elaborados.
+            Algumas páginas falsas conseguem até copiar certificados visuais de segurança.
+            Por isso,
+            é fundamental verificar cuidadosamente o endereço dos sites,
+            desconfiar de mensagens alarmantes
+            e evitar clicar em links recebidos inesperadamente.
+            Pequenos detalhes podem revelar fraudes,
+            como erros de domínio,
+            urgência exagerada
+            e pedidos incomuns de confirmação de senha.
+        </p>
+
+    </details>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        🛒 Segurança em Compras Online
+    </h2>
+
+    <div class="card">
+
+        <p>
+            O crescimento do comércio eletrônico trouxe praticidade
+            e facilidade para milhões de consumidores.
+            Porém,
+            também aumentou significativamente o número de golpes virtuais.
+            Muitos criminosos criam lojas falsas
+            oferecendo produtos com preços extremamente baixos
+            para atrair vítimas rapidamente.
+            Após o pagamento,
+            os produtos nunca são entregues
+            ou itens completamente diferentes são enviados.
+            Em alguns casos,
+            os criminosos utilizam os dados do cartão da vítima
+            para realizar compras indevidas.
+            Promoções exageradas,
+            falta de avaliações confiáveis
+            e ausência de informações da empresa
+            costumam ser fortes sinais de fraude.
+        </p>
+
+        <p>
+            Para comprar com segurança,
+            é importante verificar a reputação da loja,
+            pesquisar avaliações de outros consumidores
+            e conferir se o site utiliza conexão segura.
+            Plataformas muito desconhecidas exigem atenção redobrada.
+            Também é recomendado evitar pagamentos por transferências diretas
+            para pessoas desconhecidas,
+            principalmente em redes sociais.
+            Cartões virtuais temporários ajudam bastante
+            a reduzir riscos durante compras online.
+            Outra recomendação importante
+            é acompanhar frequentemente as movimentações bancárias
+            para identificar cobranças suspeitas rapidamente.
+            Segurança no comércio digital depende de atenção constante
+            e análise cuidadosa antes de qualquer pagamento.
+        </p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        👨‍👩‍👧 Segurança Digital para Crianças e Adolescentes
+    </h2>
+
+    <details>
+
+        <summary>
+            Riscos da Internet para Menores
+        </summary>
+
+        <p>
+            Crianças e adolescentes utilizam internet diariamente
+            para estudar,
+            jogar,
+            assistir vídeos
+            e interagir em redes sociais.
+            Apesar dos benefícios,
+            existem diversos riscos no ambiente digital.
+            Criminosos podem utilizar jogos online,
+            aplicativos de conversa
+            e plataformas sociais
+            para manipular menores emocionalmente.
+            Em muitos casos,
+            tentam obter informações pessoais,
+            fotos,
+            localização
+            ou criar relações falsas de confiança.
+            Além disso,
+            o excesso de exposição online
+            pode facilitar cyberbullying,
+            golpes financeiros
+            e vazamento de dados pessoais.
+        </p>
+
+        <p>
+            A educação digital dentro de casa
+            tornou-se extremamente importante.
+            Pais e responsáveis devem orientar sobre privacidade,
+            perigos de conversar com desconhecidos
+            e importância de nunca compartilhar senhas.
+            Também é recomendado utilizar controles parentais
+            e acompanhar parcialmente as atividades online.
+            Conversas abertas ajudam bastante,
+            principalmente para que crianças se sintam seguras
+            ao relatar situações suspeitas.
+            A segurança digital infantil depende principalmente
+            de conscientização,
+            acompanhamento
+            e desenvolvimento de hábitos saudáveis na internet.
+        </p>
+
+        <div class="alert">
+
+            ⚠️ Crianças e adolescentes devem aprender desde cedo
+            sobre privacidade,
+            golpes online
+            e riscos do compartilhamento excessivo de informações.
+
+        </div>
+
+    </details>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        ☁️ Privacidade e Vazamento de Dados
+    </h2>
+
+    <div class="card">
+
+        <p>
+            Atualmente empresas,
+            aplicativos
+            e plataformas digitais armazenam enormes quantidades de informações pessoais.
+            Dados como nome,
+            telefone,
+            localização,
+            documentos,
+            hábitos de consumo
+            e histórico de navegação
+            podem ser utilizados para diversos fins.
+            Quando ocorre um vazamento de dados,
+            criminosos conseguem acessar essas informações
+            para aplicar golpes,
+            roubar identidades
+            e invadir contas online.
+            Grandes vazamentos acontecem frequentemente
+            em empresas do mundo inteiro,
+            afetando milhões de usuários simultaneamente.
+        </p>
+
+        <p>
+            Para reduzir riscos,
+            é importante limitar a quantidade de informações compartilhadas na internet.
+            Também é recomendado revisar permissões de aplicativos,
+            remover contas antigas
+            e evitar publicar detalhes excessivos da rotina pessoal.
+            Outra prática importante
+            é utilizar senhas diferentes em cada serviço,
+            pois vazamentos podem expor credenciais reutilizadas.
+            Ferramentas de monitoramento de dados vazados
+            também ajudam usuários
+            a identificar rapidamente possíveis comprometimentos.
+            Privacidade digital tornou-se uma necessidade fundamental
+            na sociedade moderna conectada.
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 — Guia de Segurança Digital
+    </p>
+
+</footer>
+
+</body>
+
+</html>
